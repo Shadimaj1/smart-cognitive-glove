@@ -39,6 +39,7 @@ Windows helpers in `app/tool/`:
 - `verify.bat` — pub get, l10n, code generation, analyze, tests (logs in `tool/logs/`)
 - `run_web.bat` — serves the app at http://localhost:8080
 - `screenshots.bat` — renders reference screenshots of the main screens
+- `build_web.bat` — release web build into `build/web` (CanvasKit bundled, works offline)
 
 ## Status
 
@@ -46,7 +47,8 @@ Windows helpers in `app/tool/`:
 |---|---|---|
 | 0 | Repository audit, dependency / code-generation fix | Done |
 | 1 | Theme, routing, responsive shell, reusable components | Done |
-| 2 | Dashboard data, participants, experiments, settings | Next |
+| 1b | Complete Dashboard (simulated data, charts, responsive) | Done |
+| 2 | Local storage, participants, experiments | Next |
 | 3 | Task engine (reaction time, finger movement, coordination, hold position) | Planned |
 | 4 | Sensor models, mock source, live monitor | Planned |
 | 5 | Calibration, local storage, CSV export | Planned |

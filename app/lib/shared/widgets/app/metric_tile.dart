@@ -19,6 +19,8 @@ class MetricTile extends StatelessWidget {
     this.emptyHint = 'No data yet',
     this.accent,
     this.monospaceValue = true,
+    this.captionColor,
+    this.badge,
   });
 
   final String label;
@@ -31,6 +33,12 @@ class MetricTile extends StatelessWidget {
 
   /// Numeric values use the tabular mono font; set false for words.
   final bool monospaceValue;
+
+  /// Colour for the caption, e.g. green/red for an improving/worsening trend.
+  final Color? captionColor;
+
+  /// Optional small widget in the header row (e.g. a 'Simulated' pill).
+  final Widget? badge;
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +74,7 @@ class MetricTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
+                ?badge,
               ],
             ),
             const SizedBox(height: AppSpacing.md),
@@ -101,7 +110,8 @@ class MetricTile extends StatelessWidget {
             const SizedBox(height: AppSpacing.xs),
             Text(
               hasValue ? (caption ?? '') : emptyHint,
-              style: theme.textTheme.bodySmall?.copyWith(color: c.textMuted),
+              style: theme.textTheme.bodySmall?.copyWith(
+                  color: hasValue ? (captionColor ?? c.textMuted) : c.textMuted),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

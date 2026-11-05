@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smart_cognitive_glove/app.dart';
+import 'package:smart_cognitive_glove/core/providers/clock_provider.dart';
 import 'package:smart_cognitive_glove/core/providers/shared_preferences_provider.dart';
 import 'package:smart_cognitive_glove/core/router/app_router.dart';
 
@@ -60,7 +61,10 @@ Future<void> _shot(
   SharedPreferences.setMockInitialValues(prefs);
   final sp = await SharedPreferences.getInstance();
   final container = ProviderContainer(
-      overrides: [sharedPreferencesProvider.overrideWithValue(sp)]);
+      overrides: [
+    sharedPreferencesProvider.overrideWithValue(sp),
+    clockProvider.overrideWithValue(() => DateTime(2026, 11, 5, 12)),
+  ]);
   addTearDown(container.dispose);
 
   await tester.pumpWidget(
@@ -84,6 +88,10 @@ void main() {
       name: 'dashboard_desktop_light',
       size: const Size(1440, 1000),
       prefs: {'theme_mode': 'light'}));
+  testWidgets('dashboard desktop full page', (t) => _shot(t,
+      name: 'dashboard_desktop_full', size: const Size(1440, 2000)));
+  testWidgets('dashboard phone full page', (t) => _shot(t,
+      name: 'dashboard_phone_full', size: const Size(390, 3600)));
   testWidgets('dashboard tablet', (t) =>
       _shot(t, name: 'dashboard_tablet', size: const Size(900, 1100)));
   testWidgets('dashboard phone', (t) =>

@@ -278,9 +278,8 @@ class _ModeFooter extends StatelessWidget {
                         fontSize: 12)),
                 const SizedBox(height: 2),
                 Text(
-                  mode.isSimulated
-                      ? 'No device connected'
-                      : 'ESP32 glove',
+                  // Always true until a transport exists (Phase 7).
+                  'No device connected',
                   style: TextStyle(color: c.textSecondary, fontSize: 11),
                 ),
               ],

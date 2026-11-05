@@ -108,6 +108,4 @@ algbra-assets/STYLE-GUIDE.md
 
 # Generated reference screenshots (tool/screenshots.bat)
 tool/screenshots/out/
-
-# Local verification logs (tool/verify.bat)
 tool/logs/
