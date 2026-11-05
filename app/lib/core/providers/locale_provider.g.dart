@@ -6,21 +6,69 @@ part of 'locale_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$localeNotifierHash() => r'3c4b7f1e8e3dd1e2b5a8c6f4a3b7c9d5e7f8a9b2';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// The selected UI locale, persisted in shared preferences.
+///
+/// Generated provider: `appLocaleProvider` (riverpod_generator).
 
-/// See also [LocaleNotifier].
-@ProviderFor(LocaleNotifier)
-final localeNotifierProvider =
-    AutoDisposeNotifierProvider<LocaleNotifier, Locale>.internal(
-  LocaleNotifier.new,
-  name: r'localeNotifierProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$localeNotifierHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+@ProviderFor(AppLocale)
+final appLocaleProvider = AppLocaleProvider._();
 
-typedef _$LocaleNotifier = AutoDisposeNotifier<Locale>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
+/// The selected UI locale, persisted in shared preferences.
+///
+/// Generated provider: `appLocaleProvider` (riverpod_generator).
+final class AppLocaleProvider extends $NotifierProvider<AppLocale, Locale> {
+  /// The selected UI locale, persisted in shared preferences.
+  ///
+  /// Generated provider: `appLocaleProvider` (riverpod_generator).
+  AppLocaleProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'appLocaleProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$appLocaleHash();
+
+  @$internal
+  @override
+  AppLocale create() => AppLocale();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(Locale value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Locale>(value),
+    );
+  }
+}
+
+String _$appLocaleHash() => r'12fe5c50d2d8443ccd1b8777820f491247a46b39';
+
+/// The selected UI locale, persisted in shared preferences.
+///
+/// Generated provider: `appLocaleProvider` (riverpod_generator).
+
+abstract class _$AppLocale extends $Notifier<Locale> {
+  Locale build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<Locale, Locale>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<Locale, Locale>,
+              Locale,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

@@ -1,134 +1,193 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../../../core/app_mode/data_source_mode.dart';
+import '../../../../core/providers/locale_provider.dart';
 import '../../../../core/providers/theme_provider.dart';
-import '../../../../core/constants/colors.dart';
-import '../../../../features/auth/presentation/providers/auth_provider.dart';
-import '../../../../shared/widgets/guest_mode_banner.dart';
+import '../../../../core/router/app_routes.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../shared/widgets/app/app_widgets.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final themeState = ref.watch(themeNotifierProvider);
-    final authState = ref.watch(authProvider);
-    
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(AppLocalizations.of(context).settings),
-        actions: [
-          if (authState.isAuthenticated)
-            IconButton(
-              icon: const Icon(Icons.logout),
-              onPressed: () {
-                ref.read(authProvider.notifier).logout();
-                context.go('/home');
-              },
-              tooltip: AppLocalizations.of(context).logout,
-            ),
-        ],
-      ),
-      body: _buildSettings(context, ref, themeState, authState.isAuthenticated),
-    );
-  }
+    final l10n = AppLocalizations.of(context);
+    final themeMode = ref.watch(themeModeProvider);
+    final locale = ref.watch(appLocaleProvider);
+    final mode = ref.watch(dataSourceModeProvider);
+    final hardwareAvailable = ref.watch(hardwareTransportAvailableProvider);
+    final c = context.colors;
 
-  Widget _buildSettings(BuildContext context, WidgetRef ref, ThemeState themeState, bool isAuthenticated) {
-    return ListView(
+    return PageScaffold(
+      title: l10n.settings,
+      subtitle: 'Appearance, language, data source and application info',
       children: [
-        // Guest mode banner
-        if (!isAuthenticated) GuestModeBanner(
-          customMessage: AppLocalizations.of(context).themeChangeNotSaved,
-          loginBenefits: [
-            AppLocalizations.of(context).saveThemePreferences,
-            AppLocalizations.of(context).accessUserManagement,
-            AppLocalizations.of(context).syncSettingsAcrossDevices,
-          ],
-        ),
-        
-        _SectionHeader(title: AppLocalizations.of(context).appearance),
-        SwitchListTile(
-          title: Text(AppLocalizations.of(context).darkMode),
-          subtitle: Text(isAuthenticated 
-              ? AppLocalizations.of(context).useDarkTheme 
-              : AppLocalizations.of(context).useDarkThemeNotSaved),
-          value: themeState.themeMode == ThemeMode.dark,
-          onChanged: (value) {
-            ref.read(themeNotifierProvider.notifier).setThemeMode(
-              value ? ThemeMode.dark : ThemeMode.light,
-            );
-          },
-        ),
-        const Divider(),
-        _SectionHeader(title: AppLocalizations.of(context).themeColor),
-        ...ColorSeed.values.map(
-          (seed) => RadioListTile<ColorSeed>(
-            title: Text(seed.label),
-            secondary: Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: seed.color,
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: Theme.of(context).colorScheme.outline,
-                  width: 1,
-                ),
-              ),
+        SectionCard(
+          title: l10n.appearance,
+          child: _SettingRow(
+            label: 'Theme',
+            description: 'Dark is the primary theme',
+            control: SegmentedButton<ThemeMode>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(
+                    value: ThemeMode.dark,
+                    icon: Icon(Icons.dark_mode_outlined, size: 16),
+                    label: Text('Dark')),
+                ButtonSegment(
+                    value: ThemeMode.light,
+                    icon: Icon(Icons.light_mode_outlined, size: 16),
+                    label: Text('Light')),
+                ButtonSegment(
+                    value: ThemeMode.system,
+                    icon: Icon(Icons.settings_suggest_outlined, size: 16),
+                    label: Text('System')),
+              ],
+              selected: {themeMode},
+              onSelectionChanged: (s) =>
+                  ref.read(themeModeProvider.notifier).setThemeMode(s.first),
             ),
-            value: seed,
-            groupValue: themeState.colorSeed,
-            onChanged: (value) {
-              if (value != null) {
-                ref.read(themeNotifierProvider.notifier).setColorSeed(value);
-              }
-            },
           ),
         ),
-        const Divider(),
-        _SectionHeader(title: AppLocalizations.of(context).about),
-        ListTile(
-          leading: const Icon(Icons.info_outline),
-          title: Text(AppLocalizations.of(context).flutterStarterApp),
-          subtitle: Text(AppLocalizations.of(context).version),
-          onTap: () {
-            showAboutDialog(
-              context: context,
-              applicationName: AppLocalizations.of(context).flutterStarter,
-              applicationVersion: '1.0.0',
-              applicationLegalese: AppLocalizations.of(context).material3StarterTemplate,
+        SectionCard(
+          title: l10n.language,
+          child: _SettingRow(
+            label: l10n.language,
+            description: 'Interface language',
+            control: DropdownButton<String>(
+              value: locale.languageCode,
+              underline: const SizedBox.shrink(),
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              items: [
+                for (final l in SupportedLocales.locales)
+                  DropdownMenuItem(
+                    value: l.languageCode,
+                    child:
+                        Text(SupportedLocales.getLocaleName(l.languageCode)),
+                  ),
+              ],
+              onChanged: (code) {
+                if (code != null) {
+                  ref
+                      .read(appLocaleProvider.notifier)
+                      .setLocaleFromLanguageCode(code);
+                }
+              },
+            ),
+          ),
+        ),
+        SectionCard(
+          title: 'Data source',
+          subtitle: 'Simulated data is always labelled and never presented '
+              'as real research results.',
+          child: RadioGroup<DataSourceMode>(
+            groupValue: mode,
+            onChanged: (value) {
+              if (value != null) {
+                ref.read(dataSourceModeProvider.notifier).select(value);
+              }
+            },
+            child: Column(
               children: [
-                const SizedBox(height: 16),
-                Text(
-                  AppLocalizations.of(context).starterFeatures,
+                RadioListTile<DataSourceMode>(
+                  value: DataSourceMode.simulation,
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('Simulation'),
+                  subtitle: Text(DataSourceMode.simulation.description),
+                ),
+                RadioListTile<DataSourceMode>(
+                  value: DataSourceMode.hardware,
+                  enabled: hardwareAvailable,
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('Hardware (ESP32 glove)'),
+                  subtitle: Text(hardwareAvailable
+                      ? DataSourceMode.hardware.description
+                      : 'Unavailable: hardware transport is implemented in '
+                          'Phase 7 (USB serial / BLE).'),
                 ),
               ],
-            );
-          },
+            ),
+          ),
+        ),
+        SectionCard(
+          title: l10n.about,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const _SettingRow(
+                label: 'Smart Cognitive Glove',
+                description: 'Version 0.1.0 · Phase 1 foundation',
+              ),
+              const SizedBox(height: AppSpacing.md),
+              Text(
+                'A motor and cognitive-task measurement system. It records '
+                'hand movement, finger bending, reaction time and task '
+                'execution. It does not measure brain activity and does not '
+                'diagnose neurological or medical conditions.',
+                style: Theme.of(context)
+                    .textTheme
+                    .bodySmall
+                    ?.copyWith(color: c.textSecondary),
+              ),
+            ],
+          ),
+        ),
+        SectionCard(
+          title: 'Developer',
+          child: _SettingRow(
+            label: 'Starter template showcase',
+            description:
+                'Original flutter-starter-app pages (components, forms, '
+                'skeletons, error handling) kept for reference.',
+            control: OutlinedButton(
+              onPressed: () => context.go(AppRoutes.starterShowcase),
+              child: const Text('Open'),
+            ),
+          ),
         ),
       ],
     );
   }
-
 }
 
-class _SectionHeader extends StatelessWidget {
-  final String title;
-  
-  const _SectionHeader({required this.title, super.key});
+class _SettingRow extends StatelessWidget {
+  const _SettingRow({
+    required this.label,
+    required this.description,
+    this.control,
+  });
+
+  final String label;
+  final String description;
+  final Widget? control;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-      child: Text(
-        title,
-        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-          color: Theme.of(context).colorScheme.primary,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
+    final text = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(label, style: Theme.of(context).textTheme.titleSmall),
+        const SizedBox(height: 2),
+        Text(description,
+            style: Theme.of(context)
+                .textTheme
+                .bodySmall
+                ?.copyWith(color: context.colors.textSecondary)),
+      ],
+    );
+    if (control == null) return text;
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AppSpacing.lg,
+      runSpacing: AppSpacing.md,
+      children: [text, control!],
     );
   }
 }

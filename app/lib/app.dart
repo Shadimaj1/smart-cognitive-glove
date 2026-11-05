@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'core/router/app_router.dart';
-import 'core/providers/theme_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'core/providers/locale_provider.dart';
+import 'core/providers/theme_provider.dart';
+import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
-import 'shared/widgets/error/error_boundary.dart';
 import 'l10n/app_localizations.dart';
+import 'shared/widgets/error/error_boundary.dart';
 
 class App extends ConsumerWidget {
   const App({super.key});
@@ -14,27 +15,17 @@ class App extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
-    final themeState = ref.watch(themeNotifierProvider);
-    final locale = ref.watch(localeNotifierProvider);
-    
+    final themeMode = ref.watch(themeModeProvider);
+    final locale = ref.watch(appLocaleProvider);
+
     return ErrorBoundary(
       isRootErrorBoundary: true,
       child: MaterialApp.router(
-        title: 'Flutter Starter', // Note: This should use context but MaterialApp doesn't support dynamic title easily
+        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
         debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme(
-          ColorScheme.fromSeed(
-            seedColor: themeState.colorSeed.color,
-            brightness: Brightness.light,
-          ),
-        ),
-        darkTheme: AppTheme.darkTheme(
-          ColorScheme.fromSeed(
-            seedColor: themeState.colorSeed.color,
-            brightness: Brightness.dark,
-          ),
-        ),
-        themeMode: themeState.themeMode,
+        theme: AppTheme.light(),
+        darkTheme: AppTheme.dark(),
+        themeMode: themeMode,
         locale: locale,
         localizationsDelegates: const [
           AppLocalizations.delegate,

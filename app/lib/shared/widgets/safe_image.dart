@@ -71,11 +71,13 @@ class SafeImage extends StatelessWidget {
       height: height,
       color: color,
       colorBlendMode: colorBlendMode,
-      alignment: alignment,
+      // cached_network_image 3.4 takes a resolved Alignment and a non-null
+      // fade-out duration (its default is 1000 ms).
+      alignment: alignment.resolve(Directionality.of(context)),
       repeat: repeat,
       matchTextDirection: matchTextDirection,
-      fadeOutDuration: fadeOutDuration,
-      fadeInDuration: fadeInDuration,
+      fadeOutDuration: fadeOutDuration ?? const Duration(milliseconds: 1000),
+      fadeInDuration: fadeInDuration ?? const Duration(milliseconds: 500),
       fadeOutCurve: fadeOutCurve,
       fadeInCurve: fadeInCurve,
       filterQuality: filterQuality,

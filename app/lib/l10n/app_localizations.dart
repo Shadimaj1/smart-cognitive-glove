@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// The title of the application
   ///
   /// In en, this message translates to:
-  /// **'Flutter Starter'**
+  /// **'Smart Cognitive Glove'**
   String get appTitle;
 
   /// Welcome message displayed on home page
@@ -2103,6 +2103,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This widget will throw an error...'**
   String get thisWidgetWillThrowError;
+
+  /// Sidebar navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Participants'**
+  String get navParticipants;
+
+  /// Sidebar navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Experiments'**
+  String get navExperiments;
+
+  /// Sidebar navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get navTasks;
+
+  /// Sidebar navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Live Monitor'**
+  String get navLiveMonitor;
+
+  /// Sidebar navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Calibration'**
+  String get navCalibration;
+
+  /// Sidebar navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get navHistory;
+
+  /// Sidebar navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get navAnalytics;
+
+  /// Sidebar navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get navReports;
+
+  /// Sidebar navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get navGroupOverview;
+
+  /// Sidebar navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Research'**
+  String get navGroupResearch;
+
+  /// Sidebar navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware'**
+  String get navGroupHardware;
+
+  /// Sidebar navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get navGroupData;
+
+  /// Sidebar navigation label
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get navGroupSystem;
 }
 
 class _AppLocalizationsDelegate

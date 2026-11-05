@@ -9,7 +9,7 @@ class LanguageShowcasePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final currentLocale = ref.watch(localeNotifierProvider);
+    final currentLocale = ref.watch(appLocaleProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -78,7 +78,7 @@ class LanguageShowcasePage extends ConsumerWidget {
                         )
                       : const Icon(Icons.radio_button_unchecked),
                   onTap: () {
-                    ref.read(localeNotifierProvider.notifier).setLocale(locale);
+                    ref.read(appLocaleProvider.notifier).setLocale(locale);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(

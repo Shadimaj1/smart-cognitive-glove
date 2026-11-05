@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Flutter Starter",
+  "appTitle": "Smart Cognitive Glove",
   "@appTitle": {
     "description": "The title of the application"
   },
@@ -1718,5 +1718,58 @@
   "thisWidgetWillThrowError": "This widget will throw an error...",
   "@thisWidgetWillThrowError": {
     "description": "Widget error demo text"
+  },
+
+  "navParticipants": "Participants",
+  "@navParticipants": {
+    "description": "Sidebar navigation label"
+  },
+  "navExperiments": "Experiments",
+  "@navExperiments": {
+    "description": "Sidebar navigation label"
+  },
+  "navTasks": "Tasks",
+  "@navTasks": {
+    "description": "Sidebar navigation label"
+  },
+  "navLiveMonitor": "Live Monitor",
+  "@navLiveMonitor": {
+    "description": "Sidebar navigation label"
+  },
+  "navCalibration": "Calibration",
+  "@navCalibration": {
+    "description": "Sidebar navigation label"
+  },
+  "navHistory": "History",
+  "@navHistory": {
+    "description": "Sidebar navigation label"
+  },
+  "navAnalytics": "Analytics",
+  "@navAnalytics": {
+    "description": "Sidebar navigation label"
+  },
+  "navReports": "Reports",
+  "@navReports": {
+    "description": "Sidebar navigation label"
+  },
+  "navGroupOverview": "Overview",
+  "@navGroupOverview": {
+    "description": "Sidebar navigation label"
+  },
+  "navGroupResearch": "Research",
+  "@navGroupResearch": {
+    "description": "Sidebar navigation label"
+  },
+  "navGroupHardware": "Hardware",
+  "@navGroupHardware": {
+    "description": "Sidebar navigation label"
+  },
+  "navGroupData": "Data",
+  "@navGroupData": {
+    "description": "Sidebar navigation label"
+  },
+  "navGroupSystem": "System",
+  "@navGroupSystem": {
+    "description": "Sidebar navigation label"
   }
 }

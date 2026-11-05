@@ -22,18 +22,31 @@ class ErrorBoundary extends StatefulWidget {
 class _ErrorBoundaryState extends State<ErrorBoundary> {
   bool _hasError = false;
   FlutterErrorDetails? _errorDetails;
+  void Function(FlutterErrorDetails)? _previousOnError;
 
   @override
   void initState() {
     super.initState();
     
     if (widget.isRootErrorBoundary) {
-      // Set up global error handling for the root boundary
+      // Set up global error handling for the root boundary. The previous
+      // handler is chained (so errors still reach the console / test
+      // framework) and restored on dispose.
+      _previousOnError = FlutterError.onError;
       FlutterError.onError = (FlutterErrorDetails details) {
+        _previousOnError?.call(details);
         _handleError(details);
         widget.onError?.call(details);
       };
     }
+  }
+
+  @override
+  void dispose() {
+    if (widget.isRootErrorBoundary) {
+      FlutterError.onError = _previousOnError;
+    }
+    super.dispose();
   }
 
   void _handleError(FlutterErrorDetails details) {

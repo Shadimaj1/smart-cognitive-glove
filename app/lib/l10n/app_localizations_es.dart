@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -9,7 +10,7 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appTitle => 'Flutter Starter';
+  String get appTitle => 'Smart Cognitive Glove';
 
   @override
   String get welcomeMessage => 'Bienvenido a Flutter Starter';
@@ -1102,4 +1103,43 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get thisWidgetWillThrowError => 'Este widget arrojará un error...';
+
+  @override
+  String get navParticipants => 'Participantes';
+
+  @override
+  String get navExperiments => 'Experimentos';
+
+  @override
+  String get navTasks => 'Tareas';
+
+  @override
+  String get navLiveMonitor => 'Monitor en vivo';
+
+  @override
+  String get navCalibration => 'Calibración';
+
+  @override
+  String get navHistory => 'Historial';
+
+  @override
+  String get navAnalytics => 'Analítica';
+
+  @override
+  String get navReports => 'Informes';
+
+  @override
+  String get navGroupOverview => 'General';
+
+  @override
+  String get navGroupResearch => 'Investigación';
+
+  @override
+  String get navGroupHardware => 'Hardware';
+
+  @override
+  String get navGroupData => 'Datos';
+
+  @override
+  String get navGroupSystem => 'Sistema';
 }

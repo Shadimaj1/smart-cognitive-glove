@@ -1,6 +1,6 @@
 {
   "@@locale": "es",
-  "appTitle": "Flutter Starter",
+  "appTitle": "Smart Cognitive Glove",
   "welcomeMessage": "Bienvenido a Flutter Starter",
   "home": "Inicio",
   "dashboard": "Panel de Control",
@@ -333,5 +333,19 @@
   "simulatedWidgetErrorForDemo": "Error simulado de widget para demostración",
   "socketExceptionFailedHostLookup": "SocketException: Búsqueda de host fallida",
   "redirectingToLogin": "Redirigiendo al login...",
-  "thisWidgetWillThrowError": "Este widget arrojará un error..."
+  "thisWidgetWillThrowError": "Este widget arrojará un error...",
+
+  "navParticipants": "Participantes",
+  "navExperiments": "Experimentos",
+  "navTasks": "Tareas",
+  "navLiveMonitor": "Monitor en vivo",
+  "navCalibration": "Calibración",
+  "navHistory": "Historial",
+  "navAnalytics": "Analítica",
+  "navReports": "Informes",
+  "navGroupOverview": "General",
+  "navGroupResearch": "Investigación",
+  "navGroupHardware": "Hardware",
+  "navGroupData": "Datos",
+  "navGroupSystem": "Sistema"
 }
