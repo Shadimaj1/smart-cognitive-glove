@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/hardware/glove_connection.dart';
+import '../../../../core/hardware/sensor_transport.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../shared/widgets/app/app_widgets.dart';
@@ -81,15 +84,42 @@ class DashboardMetrics extends StatelessWidget {
           caption: 'Defined protocols',
           emptyHint: 'No experiments yet',
         ),
-        MetricTile(
-          label: 'Device',
-          icon: s.origin.isSimulated ? Icons.science_outlined : Icons.usb_off,
-          value: s.origin.isSimulated ? 'Simulator' : 'Offline',
-          caption: 'No ESP32 connected',
-          monospaceValue: false,
-          accent: s.origin.isSimulated ? c.accentSecondary : c.textSecondary,
-        ),
+        _DeviceTile(simulatedData: s.origin.isSimulated),
       ],
+    );
+  }
+}
+
+/// Device card driven by the live glove connection.
+class _DeviceTile extends ConsumerWidget {
+  const _DeviceTile({required this.simulatedData});
+
+  final bool simulatedData;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.colors;
+    final conn = ref.watch(gloveConnectionProvider);
+    final hardware = conn.isConnected && conn.kind == TransportKind.usbSerial;
+    final simulator = conn.isConnected && conn.kind == TransportKind.simulator;
+
+    if (hardware) {
+      return MetricTile(
+        label: 'Device',
+        icon: Icons.usb,
+        value: 'Connected',
+        caption: conn.device?.firmware ?? conn.portLabel ?? 'ESP32',
+        monospaceValue: false,
+        accent: c.success,
+      );
+    }
+    return MetricTile(
+      label: 'Device',
+      icon: simulatedData || simulator ? Icons.science_outlined : Icons.usb_off,
+      value: simulatedData || simulator ? 'Simulator' : 'Offline',
+      caption: 'No ESP32 connected',
+      monospaceValue: false,
+      accent: simulatedData || simulator ? c.accentSecondary : c.textSecondary,
     );
   }
 }

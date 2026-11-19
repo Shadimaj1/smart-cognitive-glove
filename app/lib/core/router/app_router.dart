@@ -14,6 +14,7 @@ import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/home/presentation/pages/language_showcase_page.dart';
 import '../../features/home/presentation/pages/skeleton_showcase_page.dart';
 import '../../features/home/presentation/pages/ui_showcase_page.dart';
+import '../../features/live_monitor/presentation/pages/live_monitor_page.dart';
 import '../../features/modules/module_catalog.dart';
 import '../../features/modules/presentation/pages/planned_module_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
@@ -63,7 +64,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           _plannedModule(AppRoutes.participants),
           _plannedModule(AppRoutes.experiments),
           _plannedModule(AppRoutes.tasks),
-          _plannedModule(AppRoutes.liveMonitor),
+          GoRoute(
+            path: AppRoutes.liveMonitor,
+            pageBuilder: (_, state) =>
+                _shellPage(state, const LiveMonitorPage()),
+          ),
           _plannedModule(AppRoutes.calibration),
           _plannedModule(AppRoutes.history),
           _plannedModule(AppRoutes.analytics),

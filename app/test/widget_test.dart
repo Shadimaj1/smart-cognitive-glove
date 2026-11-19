@@ -75,10 +75,10 @@ void main() {
         (tester) async {
       await pumpApp(tester, size: desktop);
 
-      await tester.tap(find.text('Live Monitor'));
+      await tester.tap(find.text('History'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Live Sensor Monitor'), findsOneWidget);
+      expect(find.text('Session History'), findsOneWidget);
       expect(find.text('Planned capabilities'), findsOneWidget);
     });
 
@@ -162,6 +162,73 @@ void main() {
       expect(find.text('No recorded sessions yet'), findsOneWidget);
       expect(find.text('Offline'), findsOneWidget);
       expect(find.byType(TimeSeriesChart), findsNothing);
+    });
+  });
+
+  group('Live Monitor', () {
+    testWidgets('streams from the simulator and labels it simulated',
+        (tester) async {
+      await pumpApp(tester, size: tallDesktop);
+      await tester.tap(find.text('Live Monitor'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Live Sensor Monitor'), findsOneWidget);
+      expect(find.text('No data yet'), findsOneWidget);
+      // USB serial is not available in the test VM: choosing it explains why
+      // and keeps Connect disabled.
+      await tester.tap(find.text('USB (ESP32)'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Web Serial'), findsWidgets);
+      final connect = tester.widget<ButtonStyleButton>(find.ancestor(
+          of: find.text('Connect device'),
+          matching: find.byWidgetPredicate((w) => w is ButtonStyleButton)));
+      expect(connect.onPressed, isNull);
+      await tester.tap(find.text('Simulator'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Start simulator'));
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 250));
+      }
+
+      expect(find.text('Simulator running'), findsOneWidget);
+      expect(find.text('Simulated data'), findsOneWidget);
+      expect(find.text('Hardware data'), findsNothing);
+      expect(find.text('Live values'), findsOneWidget);
+      expect(find.text('Accelerometer'), findsOneWidget);
+      expect(find.text('Finger 1'), findsWidgets);
+      expect(find.byType(TimeSeriesChart), findsNWidgets(3));
+      expect(find.textContaining('Export CSV ('), findsOneWidget);
+
+      await tester.tap(find.text('Pause view'));
+      await tester.pump();
+      expect(find.text('Paused'), findsWidgets);
+
+      await tester.tap(find.text('Stop simulator'));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('Not connected'), findsWidgets);
+    });
+
+    testWidgets('dashboard device panel follows the simulator connection',
+        (tester) async {
+      await pumpApp(tester, size: tallDesktop);
+      await tester.tap(find.text('Live Monitor'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Start simulator'));
+      await tester.pump(const Duration(milliseconds: 600));
+
+      await tester.tap(find.text('Dashboard').first);
+      await tester.pump(const Duration(milliseconds: 600));
+      // Simulator data never claims a hardware connection.
+      expect(find.text('Not connected'), findsOneWidget); // ESP32 row
+      expect(find.textContaining('Simulator'), findsWidgets);
+      expect(find.textContaining('Connected', findRichText: true),
+          findsNothing);
+
+      await tester.tap(find.text('Live Monitor'));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.text('Stop simulator'));
+      await tester.pump(const Duration(milliseconds: 300));
     });
   });
 

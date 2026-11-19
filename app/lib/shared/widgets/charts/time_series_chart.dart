@@ -42,9 +42,17 @@ class TimeSeriesChart extends StatefulWidget {
     this.floor,
     this.ceiling,
     this.semanticLabel,
+    this.timeFormat,
+    this.showDots = true,
   });
 
   final List<TimeSeries> series;
+
+  /// Formats x-axis labels and the hover title. Defaults to "5 Nov".
+  final String Function(DateTime time)? timeFormat;
+
+  /// Draw point markers when there are few points (off for live streams).
+  final bool showDots;
   final double height;
   final String Function(double value)? valueFormat;
   final String unit;
@@ -112,6 +120,8 @@ class _TimeSeriesChartState extends State<TimeSeriesChart> {
                           unit: widget.unit,
                           floor: widget.floor,
                           ceiling: widget.ceiling,
+                          timeFormat: widget.timeFormat ?? Fmt.day,
+                          showDots: widget.showDots,
                         ),
                       ),
                     ),
@@ -133,10 +143,14 @@ class _TimeSeriesPainter extends CustomPainter {
     required this.unit,
     this.floor,
     this.ceiling,
+    required this.timeFormat,
+    required this.showDots,
   });
 
   final List<TimeSeries> series;
   final AppColors colors;
+  final String Function(DateTime) timeFormat;
+  final bool showDots;
   final TextStyle labelStyle;
   final double? hoverX;
   final String Function(double) format;
@@ -159,12 +173,13 @@ class _TimeSeriesPainter extends CustomPainter {
         floor: floor, ceiling: ceiling);
     final t0 = all.map((p) => p.time).reduce((a, b) => a.isBefore(b) ? a : b);
     final t1 = all.map((p) => p.time).reduce((a, b) => a.isAfter(b) ? a : b);
-    final span = math.max(1, t1.difference(t0).inMinutes).toDouble();
+    // Millisecond resolution so both daily trends and live streams work.
+    final span = math.max(1, t1.difference(t0).inMilliseconds).toDouble();
 
     final plot = Rect.fromLTRB(
         _left, _top, size.width - _right, size.height - _bottom);
     double xOf(DateTime t) =>
-        plot.left + t.difference(t0).inMinutes / span * plot.width;
+        plot.left + t.difference(t0).inMilliseconds / span * plot.width;
     double yOf(double v) =>
         plot.bottom -
         (v - scale.min) / (scale.max - scale.min) * plot.height;
@@ -184,8 +199,8 @@ class _TimeSeriesPainter extends CustomPainter {
     final labelCount = math.min(5, math.max(2, (plot.width / 110).floor()));
     for (var i = 0; i < labelCount; i++) {
       final f = labelCount == 1 ? 0.0 : i / (labelCount - 1);
-      final t = t0.add(Duration(minutes: (span * f).round()));
-      _text(canvas, Fmt.day(t), Offset(plot.left + f * plot.width, plot.bottom + 6),
+      final t = t0.add(Duration(milliseconds: (span * f).round()));
+      _text(canvas, timeFormat(t), Offset(plot.left + f * plot.width, plot.bottom + 6),
           align: i == 0
               ? _Align.leftTop
               : (i == labelCount - 1 ? _Align.rightTop : _Align.centerTop));
@@ -213,7 +228,7 @@ class _TimeSeriesPainter extends CustomPainter {
           ..strokeJoin = StrokeJoin.round
           ..strokeCap = StrokeCap.round,
       );
-      if (pts.length <= 45) {
+      if (showDots && pts.length <= 45) {
         final dot = Paint()..color = s.color;
         for (final p in pts) {
           canvas.drawCircle(Offset(xOf(p.time), yOf(p.value)), 2.5, dot);
@@ -242,7 +257,7 @@ class _TimeSeriesPainter extends CustomPainter {
             Paint()
               ..color = colors.textMuted.withValues(alpha: 0.5)
               ..strokeWidth = 1);
-        _tooltip(canvas, plot, gx, Fmt.day(hoverTime), lines);
+        _tooltip(canvas, plot, gx, timeFormat(hoverTime), lines);
       }
     }
   }

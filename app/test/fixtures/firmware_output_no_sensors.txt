@@ -1,0 +1,5 @@
+{"type":"error","message":"MPU6050 not detected on I2C 0x68 (check wiring/soldering)"}
+{"type":"hello","firmware":"scg-0.2.2","device":"ESP32","mpu6050":false,"flexChannels":0,"sampleRateHz":50,"streaming":true}
+{"type":"hello","firmware":"scg-0.2.2","device":"ESP32","mpu6050":false,"flexChannels":0,"sampleRateHz":100,"streaming":true}
+{"type":"hello","firmware":"scg-0.2.2","device":"ESP32","mpu6050":false,"flexChannels":0,"sampleRateHz":100,"streaming":true}
+{"type":"error","message":"Unknown command"}

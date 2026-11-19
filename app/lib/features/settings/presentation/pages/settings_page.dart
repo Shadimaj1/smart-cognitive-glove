@@ -107,8 +107,9 @@ class SettingsPage extends ConsumerWidget {
                   title: const Text('Hardware (ESP32 glove)'),
                   subtitle: Text(hardwareAvailable
                       ? DataSourceMode.hardware.description
-                      : 'Unavailable: hardware transport is implemented in '
-                          'Phase 7 (USB serial / BLE).'),
+                      : 'Unavailable here: USB serial needs the web app in '
+                          'Chrome or Edge (Web Serial). Desktop and Bluetooth '
+                          'support are planned.'),
                 ),
               ],
             ),

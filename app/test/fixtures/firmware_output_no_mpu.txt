@@ -1,0 +1,20 @@
+{"type":"error","message":"MPU6050 not detected on I2C 0x68 (check wiring/soldering)"}
+{"type":"hello","firmware":"scg-0.2.2","device":"ESP32","mpu6050":false,"flexChannels":3,"sampleRateHz":50,"streaming":true}
+{"timestamp":320,"seq":0,"flex":{"finger1":1180,"finger2":1225,"finger3":2650}}
+{"timestamp":340,"seq":1,"flex":{"finger1":1180,"finger2":1225,"finger3":2650}}
+{"timestamp":360,"seq":2,"flex":{"finger1":1180,"finger2":1225,"finger3":2650}}
+{"timestamp":380,"seq":3,"flex":{"finger1":1180,"finger2":1225,"finger3":2650}}
+{"timestamp":400,"seq":4,"flex":{"finger1":1180,"finger2":1225,"finger3":2650}}
+{"timestamp":420,"seq":5,"flex":{"finger1":1180,"finger2":1225,"finger3":2650}}
+{"timestamp":440,"seq":6,"flex":{"finger1":1180,"finger2":1225,"finger3":2650}}
+{"timestamp":460,"seq":7,"flex":{"finger1":1180,"finger2":1225,"finger3":2650}}
+{"timestamp":480,"seq":8,"flex":{"finger1":1180,"finger2":1225,"finger3":2650}}
+{"timestamp":500,"seq":9,"flex":{"finger1":1180,"finger2":1225,"finger3":2650}}
+{"timestamp":520,"seq":10,"flex":{"finger1":1180,"finger2":1225,"finger3":2650}}
+{"timestamp":540,"seq":11,"flex":{"finger1":1180,"finger2":1225,"finger3":2650}}
+{"timestamp":560,"seq":12,"flex":{"finger1":1180,"finger2":1225,"finger3":2650}}
+{"timestamp":580,"seq":13,"flex":{"finger1":1180,"finger2":1225,"finger3":2650}}
+{"timestamp":600,"seq":14,"flex":{"finger1":1180,"finger2":1225,"finger3":2650}}
+{"type":"hello","firmware":"scg-0.2.2","device":"ESP32","mpu6050":false,"flexChannels":3,"sampleRateHz":100,"streaming":true}
+{"type":"hello","firmware":"scg-0.2.2","device":"ESP32","mpu6050":false,"flexChannels":3,"sampleRateHz":100,"streaming":true}
+{"type":"error","message":"Unknown command"}

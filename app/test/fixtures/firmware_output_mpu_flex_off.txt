@@ -1,0 +1,19 @@
+{"type":"hello","firmware":"scg-0.2.2","device":"ESP32","mpu6050":true,"flexChannels":0,"sampleRateHz":50,"streaming":true}
+{"timestamp":370,"seq":0,"accel":{"x":0.192,"y":-0.748,"z":9.637},"gyro":{"x":1.000,"y":-2.000,"z":0.099}}
+{"timestamp":390,"seq":1,"accel":{"x":0.192,"y":-0.748,"z":9.637},"gyro":{"x":1.000,"y":-2.000,"z":0.099}}
+{"timestamp":410,"seq":2,"accel":{"x":0.192,"y":-0.748,"z":9.637},"gyro":{"x":1.000,"y":-2.000,"z":0.099}}
+{"timestamp":430,"seq":3,"accel":{"x":0.192,"y":-0.748,"z":9.637},"gyro":{"x":1.000,"y":-2.000,"z":0.099}}
+{"timestamp":450,"seq":4,"accel":{"x":0.192,"y":-0.748,"z":9.637},"gyro":{"x":1.000,"y":-2.000,"z":0.099}}
+{"timestamp":470,"seq":5,"accel":{"x":0.192,"y":-0.748,"z":9.637},"gyro":{"x":1.000,"y":-2.000,"z":0.099}}
+{"timestamp":490,"seq":6,"accel":{"x":0.192,"y":-0.748,"z":9.637},"gyro":{"x":1.000,"y":-2.000,"z":0.099}}
+{"timestamp":510,"seq":7,"accel":{"x":0.192,"y":-0.748,"z":9.637},"gyro":{"x":1.000,"y":-2.000,"z":0.099}}
+{"timestamp":530,"seq":8,"accel":{"x":0.192,"y":-0.748,"z":9.637},"gyro":{"x":1.000,"y":-2.000,"z":0.099}}
+{"timestamp":550,"seq":9,"accel":{"x":0.192,"y":-0.748,"z":9.637},"gyro":{"x":1.000,"y":-2.000,"z":0.099}}
+{"timestamp":570,"seq":10,"accel":{"x":0.192,"y":-0.748,"z":9.637},"gyro":{"x":1.000,"y":-2.000,"z":0.099}}
+{"timestamp":590,"seq":11,"accel":{"x":0.192,"y":-0.748,"z":9.637},"gyro":{"x":1.000,"y":-2.000,"z":0.099}}
+{"timestamp":610,"seq":12,"accel":{"x":0.192,"y":-0.748,"z":9.637},"gyro":{"x":1.000,"y":-2.000,"z":0.099}}
+{"timestamp":630,"seq":13,"accel":{"x":0.192,"y":-0.748,"z":9.637},"gyro":{"x":1.000,"y":-2.000,"z":0.099}}
+{"timestamp":650,"seq":14,"accel":{"x":0.192,"y":-0.748,"z":9.637},"gyro":{"x":1.000,"y":-2.000,"z":0.099}}
+{"type":"hello","firmware":"scg-0.2.2","device":"ESP32","mpu6050":true,"flexChannels":0,"sampleRateHz":100,"streaming":true}
+{"type":"hello","firmware":"scg-0.2.2","device":"ESP32","mpu6050":true,"flexChannels":0,"sampleRateHz":100,"streaming":true}
+{"type":"error","message":"Unknown command"}

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/app_mode/data_source_mode.dart';
+import '../../core/hardware/glove_connection.dart';
 import '../../core/router/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -32,6 +33,12 @@ class AppSidebar extends ConsumerWidget {
     final c = context.colors;
     final l10n = AppLocalizations.of(context);
     final mode = ref.watch(dataSourceModeProvider);
+    final conn = ref.watch(gloveConnectionProvider);
+    final deviceLine = !conn.isConnected
+        ? 'No device connected'
+        : conn.isHardware
+            ? 'ESP32 connected'
+            : 'Simulator streaming';
 
     final items = <Widget>[];
     NavGroup? currentGroup;
@@ -71,7 +78,7 @@ class AppSidebar extends ConsumerWidget {
                 children: items,
               ),
             ),
-            _ModeFooter(mode: mode, extended: extended),
+            _ModeFooter(mode: mode, extended: extended, deviceLine: deviceLine),
           ],
         ),
       ),
@@ -235,9 +242,14 @@ class _NavItem extends StatelessWidget {
 /// sidebar. Hardware status is reported honestly: until a transport exists
 /// it always reads "No device connected".
 class _ModeFooter extends StatelessWidget {
-  const _ModeFooter({required this.mode, required this.extended});
+  const _ModeFooter({
+    required this.mode,
+    required this.extended,
+    required this.deviceLine,
+  });
   final DataSourceMode mode;
   final bool extended;
+  final String deviceLine;
 
   @override
   Widget build(BuildContext context) {
@@ -278,8 +290,7 @@ class _ModeFooter extends StatelessWidget {
                         fontSize: 12)),
                 const SizedBox(height: 2),
                 Text(
-                  // Always true until a transport exists (Phase 7).
-                  'No device connected',
+                  deviceLine,
                   style: TextStyle(color: c.textSecondary, fontSize: 11),
                 ),
               ],

@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../hardware/serial_transport.dart';
+
 /// Where sensor data comes from.
 ///
 /// The physical glove is not assembled yet, so the app runs in
@@ -20,9 +22,10 @@ enum DataSourceMode {
 
 /// Whether a hardware transport is implemented in this build.
 ///
-/// Kept as a provider so Phase 7 can flip it per platform (e.g. desktop
-/// serial available, web/mobile pending) and tests can override it.
-final hardwareTransportAvailableProvider = Provider<bool>((ref) => false);
+/// True where USB serial works (web app in Chrome / Edge via Web Serial).
+/// Tests override it.
+final hardwareTransportAvailableProvider =
+    Provider<bool>((ref) => serialTransportSupported);
 
 class DataSourceModeController extends Notifier<DataSourceMode> {
   @override

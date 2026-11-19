@@ -12,8 +12,9 @@ Future<void> main() async {
 
   GlobalErrorHandler.initialize();
 
-  // Clean URLs on web (no '#').
-  usePathUrlStrategy();
+  // Clean URLs on web (no '#'). Builds for hosts that only allow hash
+  // navigation pass --dart-define=HASH_URLS=true (see tool/build_web.bat).
+  if (!const bool.fromEnvironment('HASH_URLS')) usePathUrlStrategy();
 
   final prefs = await SharedPreferences.getInstance();
 
